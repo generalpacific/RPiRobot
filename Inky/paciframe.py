@@ -7,7 +7,7 @@ from inky.auto import auto
 import random
 
 PACIFRAMEDIR = "~/PaciFramePhotos"
-REFRESH_INTERVAL_SEC = 300
+REFRESH_INTERVAL_SEC = 100
 
 
 def __get_randomized_filenames(directory):
@@ -32,7 +32,7 @@ def __get_randomized_filenames(directory):
     art_files = [
         os.path.join(expanded_dir, file) for file in all_items
         if os.path.isfile(os.path.join(expanded_dir, file)) and (
-            file.lower().endswith('.jpg') or file.lower().endswith('.jpeg'))
+            file.lower().endswith('.jpg') or file.lower().endswith('.jpeg') or file.lower().endswith('.png'))
         and file.startswith('artoftheday')
     ]
     random.shuffle(jpg_files)
